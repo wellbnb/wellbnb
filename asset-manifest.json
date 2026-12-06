@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.bbab71f1.css",
-    "main.js": "/static/js/main.d534d6d6.js",
+    "main.js": "/static/js/main.40903cc2.js",
     "static/media/yoga1.jpg": "/static/media/yoga1.f48697b3c54dd822816e.jpg",
     "static/media/tumi.jpg": "/static/media/tumi.aada5cd225b50e2720c8.jpg",
     "static/media/thai.jpg": "/static/media/thai.8bf5d57685c798e39788.jpg",
@@ -14,10 +14,10 @@
     "static/media/yoga_hotel_room.jpg": "/static/media/yoga_hotel_room.71e44cd89fc45f715555.jpg",
     "index.html": "/index.html",
     "main.bbab71f1.css.map": "/static/css/main.bbab71f1.css.map",
-    "main.d534d6d6.js.map": "/static/js/main.d534d6d6.js.map"
+    "main.40903cc2.js.map": "/static/js/main.40903cc2.js.map"
   },
   "entrypoints": [
     "static/css/main.bbab71f1.css",
-    "static/js/main.d534d6d6.js"
+    "static/js/main.40903cc2.js"
   ]
 }
