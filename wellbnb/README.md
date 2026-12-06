@@ -34,6 +34,7 @@ A modern React and TypeScript starter template, ready for rapid development and 
 From this directory, run `npm install` and then `npm run deploy`. This builds the app and publishes it to the `gh-pages` branch. GitHub Pages must be configured to serve that branch from `/ (root)`.
 
 The site is published at `https://www.mywellbnb.com/`. The `public/CNAME` file preserves the custom domain on deployment.
+Routes use URL fragments (for example, `/#/travel`) so they work on GitHub Pages.
 
 ## Project Structure
 
