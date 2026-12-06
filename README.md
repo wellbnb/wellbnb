@@ -31,11 +31,9 @@ A modern React and TypeScript starter template, ready for rapid development and 
 
 ## Deployment
 
-This project is pre-configured for GitHub Pages deployment.  
-Just run the `deploy` script from your IDE's npm scripts panel, or push to the appropriate branch if using GitHub Actions.
-
-Your site will be published at:  
-`https://wellbnb.github.io/react-typescript`
+The Netlify configuration deploys the app in `wellbnb/`, not the root-level
+starter app. Connect the repository to Netlify and deploy the `main` branch.
+See `wellbnb/README.md` for details.
 
 ## Project Structure
 

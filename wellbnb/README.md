@@ -7,7 +7,7 @@ A modern React and TypeScript starter template, ready for rapid development and 
 - ⚛️ Built with [React 19](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
 - 🎧 Includes [react-icons](https://react-icons.github.io/react-icons/) for popular SVG icons
 - 📦 Uses [react-scripts](https://www.npmjs.com/package/react-scripts) for easy development and building
-- 🚀 Deployable to GitHub Pages via `gh-pages`
+- 🚀 Deployable to Netlify
 - 💡 Example integrations: [Stripe](https://stripe.com/), [PapaParse](https://www.papaparse.com/), [react-router-dom](https://reactrouter.com/)
 
 ## Getting Started
@@ -31,11 +31,10 @@ A modern React and TypeScript starter template, ready for rapid development and 
 
 ## Deployment
 
-This project is pre-configured for GitHub Pages deployment.  
-Just run the `deploy` script from your IDE's npm scripts panel, or push to the appropriate branch if using GitHub Actions.
-
-Your site will be published at:  
-`https://wellbnb.github.io/react-typescript`
+The repository's `netlify.toml` builds this directory and publishes `build/`.
+Connect the repository to Netlify and deploy the `main` branch. The
+`public/_redirects` file lets React Router serve routes such as `/travel`.
+Configure the custom domain and HTTPS in Netlify's domain settings.
 
 ## Project Structure
 
