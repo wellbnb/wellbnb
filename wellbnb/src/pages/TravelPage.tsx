@@ -412,7 +412,7 @@ function BookingModal({ open, onClose, userId, userEmail }: BookingModalProps) {
         </button>
         <div style={{ textAlign: "center", marginTop: 8 }}>
           <a
-            href="https://wellbnb.glide.page/dl/book"
+            href="https://shopaziam.com/collections/wellbnb"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -518,7 +518,7 @@ export default function TravelPage() {
             />
             <div style={{ textAlign: "right", marginTop: 8 }}>
               <a
-                href="https://wellbnb.glide.page/dl/book"
+                href="https://shopaziam.com/collections/wellbnb"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
