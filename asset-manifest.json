@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.css": "/static/css/main.bbab71f1.css",
+    "main.js": "/static/js/main.d534d6d6.js",
+    "static/media/yoga1.jpg": "/static/media/yoga1.f48697b3c54dd822816e.jpg",
+    "static/media/tumi.jpg": "/static/media/tumi.aada5cd225b50e2720c8.jpg",
+    "static/media/thai.jpg": "/static/media/thai.8bf5d57685c798e39788.jpg",
+    "static/media/bali.jpg": "/static/media/bali.03094427fb17c2579535.jpg",
+    "static/media/bowls.jpg": "/static/media/bowls.2635b145dd60d13ab8e6.jpg",
+    "static/media/fitness_running_headphones.jpg": "/static/media/fitness_running_headphones.499111ff7925599d25bf.jpg",
+    "static/media/wellbnb_support_avatar.png": "/static/media/wellbnb_support_avatar.269a6d82c8913e46007c.png",
+    "static/media/sound_bath.jpg": "/static/media/sound_bath.c687850e000b44f23d8b.jpg",
+    "static/media/well_logo.png": "/static/media/well_logo.f8b2e8f214dd4bb840d2.png",
+    "static/media/yoga_hotel_room.jpg": "/static/media/yoga_hotel_room.71e44cd89fc45f715555.jpg",
+    "index.html": "/index.html",
+    "main.bbab71f1.css.map": "/static/css/main.bbab71f1.css.map",
+    "main.d534d6d6.js.map": "/static/js/main.d534d6d6.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bbab71f1.css",
+    "static/js/main.d534d6d6.js"
+  ]
+}
