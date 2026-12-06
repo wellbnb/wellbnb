@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import TravelPage from "./pages/TravelPage";
 import RetreatsPage from "./pages/RetreatsPage";
 import RetreatCategoryPage from "./pages/RetreatCategoryPage";
+import RetreatDetailPage from "./pages/RetreatDetailPage";
 import PracticePage from "./pages/PracticePage";
 import ConciergePage from "./pages/ConciergePage";
 import InboxPage from "./pages/InboxPage";
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/travel" element={<TravelPage />} />
         <Route path="/retreats" element={<RetreatsPage />} />
         <Route path="/retreats/category/:categoryId" element={<RetreatCategoryPage />} />
+        <Route path="/retreats/category/:categoryId/:retreatId" element={<RetreatDetailPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/fitness" element={<FitnessPage />} />
         <Route path="/yoga" element={<YogaPage />} />

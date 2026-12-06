@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 // Full example data with all categories from previous replies
 export const retreatCategories = [
@@ -258,8 +258,6 @@ export const retreatCategories = [
 ];
 
 export default function RetreatsPage() {
-  const navigate = useNavigate();
-
   return (
     <div
       style={{
@@ -300,7 +298,6 @@ export default function RetreatsPage() {
         {retreatCategories.map((cat) => (
           <section key={cat.name} style={{ marginBottom: 40 }}>
             <h2
-              onClick={() => navigate(`/retreats/category/${cat.id}`)}
               style={{
                 color: "#fff",
                 fontWeight: 900,
@@ -315,7 +312,9 @@ export default function RetreatsPage() {
                 textTransform: "uppercase",
               }}
             >
-              {cat.name}
+              <Link to={`/retreats/category/${cat.id}`} style={{ color: "inherit", textDecoration: "none" }}>
+                {cat.name}
+              </Link>
             </h2>
             <div
               style={{
@@ -326,9 +325,9 @@ export default function RetreatsPage() {
               }}
             >
               {cat.retreats.slice(0, 3).map((r) => (
-                <div
+                <Link
                   key={r.id}
-                  onClick={() => navigate(`/retreats/category/${cat.id}`)}
+                  to={`/retreats/category/${cat.id}/${r.id}`}
                   style={{
                     background: "rgba(61,35,62,0.92)",
                     borderRadius: 14,
@@ -337,6 +336,7 @@ export default function RetreatsPage() {
                     cursor: "pointer",
                     overflow: "hidden",
                     color: "#fff",
+                    textDecoration: "none",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "stretch",
@@ -419,7 +419,7 @@ export default function RetreatsPage() {
                       {r.price}
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </section>

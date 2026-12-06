@@ -36,13 +36,16 @@ export default function RetreatCategoryPage() {
           }}
         >
           {category.retreats.map((retreat) => (
-            <article
+            <Link
               key={retreat.id}
+              to={`/retreats/category/${category.id}/${retreat.id}`}
               style={{
                 background: "rgba(61,35,62,0.92)",
                 border: "1.5px solid #fff",
                 borderRadius: 14,
                 overflow: "hidden",
+                color: "inherit",
+                textDecoration: "none",
               }}
             >
               <img
@@ -56,8 +59,9 @@ export default function RetreatCategoryPage() {
                 <div>{retreat.location}</div>
                 <p>{retreat.highlight}</p>
                 <strong>{retreat.price}</strong>
+                <div style={{ marginTop: 16, textDecoration: "underline" }}>View details</div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
