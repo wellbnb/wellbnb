@@ -10,7 +10,7 @@ export const retreatCategories = [
       {
         id: "detox1",
         title: "Bali Cleanse & Yoga",
-        dates: "Oct 10–17, 2025",
+        dates: "Oct 10–17, 2027",
         location: "Ubud, Bali",
         cover:
           "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
@@ -20,7 +20,7 @@ export const retreatCategories = [
       {
         id: "detox2",
         title: "Andes Detox Retreat",
-        dates: "Jul 1–7, 2026",
+        dates: "Jul 20–27, 2027",
         location: "Sacred Valley, Peru",
         cover:
           "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=600&q=80",
@@ -30,7 +30,7 @@ export const retreatCategories = [
       {
         id: "detox3",
         title: "Ibiza Juice & Yoga",
-        dates: "Sep 8–14, 2026",
+        dates: "May 17–21, 2027",
         location: "Ibiza, Spain",
         cover:
           "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
@@ -46,7 +46,7 @@ export const retreatCategories = [
       {
         id: "silent1",
         title: "Silence in the Sierra",
-        dates: "Nov 5–12, 2025",
+        dates: "Jan 15–19, 2027",
         location: "California, USA",
         cover:
           "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80",
@@ -56,7 +56,7 @@ export const retreatCategories = [
       {
         id: "silent2",
         title: "Zen Mountain Silence",
-        dates: "Jan 15–22, 2026",
+        dates: "Jan 25–29, 2027",
         location: "Nagano, Japan",
         cover:
           "https://images.unsplash.com/photo-1465101178521-c1a9136a3fd7?auto=format&fit=crop&w=600&q=80",
@@ -66,7 +66,7 @@ export const retreatCategories = [
       {
         id: "silent3",
         title: "Silent Forest Meditation",
-        dates: "May 10–17, 2026",
+        dates: "July 12–16, 2027",
         location: "Black Forest, Germany",
         cover:
           "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80",
@@ -82,7 +82,7 @@ export const retreatCategories = [
       {
         id: "luxury1",
         title: "Maldives Mindful Escape",
-        dates: "Feb 14–21, 2026",
+        dates: "Feb 13–20, 2027",
         location: "Maldives",
         cover:
           "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=600&q=80",
@@ -118,7 +118,7 @@ export const retreatCategories = [
       {
         id: "writing1",
         title: "Writers' Haven Tuscany",
-        dates: "May 1–7, 2026",
+        dates: "May 1–7, 2027",
         location: "Tuscany, Italy",
         cover:
           "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80",
@@ -128,7 +128,7 @@ export const retreatCategories = [
       {
         id: "writing2",
         title: "Celtic Words Retreat",
-        dates: "Mar 10–17, 2026",
+        dates: "Mar 10–17, 2027",
         location: "County Kerry, Ireland",
         cover:
           "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80",
@@ -138,7 +138,7 @@ export const retreatCategories = [
       {
         id: "writing3",
         title: "Provence Creative Writing",
-        dates: "Sep 10–17, 2026",
+        dates: "Sep 10–17, 2027",
         location: "Provence, France",
         cover:
           "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80",
@@ -154,7 +154,7 @@ export const retreatCategories = [
       {
         id: "women1",
         title: "Goddess Gathering Sedona",
-        dates: "Mar 8–14, 2026",
+        dates: "Mar 22–26, 2027",
         location: "Sedona, AZ",
         cover:
           "https://images.unsplash.com/photo-1444065381814-865dc9da92c0?auto=format&fit=crop&w=600&q=80",
@@ -164,7 +164,7 @@ export const retreatCategories = [
       {
         id: "women2",
         title: "Sacred Feminine Bali",
-        dates: "Apr 15–22, 2026",
+        dates: "Apr 15–22, 2027",
         location: "Ubud, Bali",
         cover:
           "https://images.unsplash.com/photo-1465101178521-c1a9136a3fd7?auto=format&fit=crop&w=600&q=80",
@@ -174,7 +174,7 @@ export const retreatCategories = [
       {
         id: "women3",
         title: "Wild Woman Retreat",
-        dates: "Aug 1–7, 2026",
+        dates: "Aug 1–7, 2027",
         location: "Rocky Mountains, USA",
         cover:
           "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80",
@@ -190,7 +190,7 @@ export const retreatCategories = [
       {
         id: "men1",
         title: "Mountain Men Renewal",
-        dates: "Apr 12–18, 2026",
+        dates: "Apr 12–18, 2027",
         location: "Rocky Mountains, USA",
         cover:
           "https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=600&q=80",
@@ -200,7 +200,7 @@ export const retreatCategories = [
       {
         id: "men2",
         title: "Wild Roots Brotherhood",
-        dates: "Sep 1–7, 2026",
+        dates: "Sep 1–7, 2027",
         location: "British Columbia, Canada",
         cover:
           "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80",
@@ -210,7 +210,7 @@ export const retreatCategories = [
       {
         id: "men3",
         title: "Desert Men's Circle",
-        dates: "May 15–20, 2026",
+        dates: "May 15–20, 2027",
         location: "Joshua Tree, CA",
         cover:
           "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80",
@@ -226,7 +226,7 @@ export const retreatCategories = [
       {
         id: "astro1",
         title: "Star Wisdom in Santorini",
-        dates: "Sep 15–20, 2026",
+        dates: "Sep 15–20, 2027",
         location: "Santorini, Greece",
         cover:
           "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80",
@@ -236,7 +236,7 @@ export const retreatCategories = [
       {
         id: "astro2",
         title: "Zodiac Soul Retreat",
-        dates: "Jun 10–15, 2026",
+        dates: "Jun 10–15, 2027",
         location: "Sedona, AZ",
         cover:
           "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80",
@@ -246,7 +246,7 @@ export const retreatCategories = [
       {
         id: "astro3",
         title: "Celestial Pathways",
-        dates: "Jul 20–25, 2026",
+        dates: "Jul 20–25, 2027",
         location: "Big Sur, CA",
         cover:
           "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80",
