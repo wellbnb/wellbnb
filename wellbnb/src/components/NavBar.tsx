@@ -13,7 +13,7 @@ import {
 } from "react-icons/fa";
 import { MdGraphicEq } from "react-icons/md";
 import { GiMeditation, GiFruitBowl } from "react-icons/gi";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import wellLogo from "../assets/well_icon.png";
 import "./NavBar.css";
 
@@ -56,54 +56,54 @@ export default function NavBar() {
         <span className="wbn-navbar-title">WellBnB</span>
       </div>
       <div className="wbn-navbar-links">
-        <Link
-          to="/"
+        <a
+          href="/"
           className={`wbn-navbar-btn${
             isActive("/") ? " wbn-navbar-btn--active" : ""
           }`}
         >
           <FaSpa /> WELLBNB
-        </Link>
-        <Link
-          to="/travel"
+        </a>
+        <a
+          href="/travel"
           className={`wbn-navbar-btn${
             isActive("/travel") ? " wbn-navbar-btn--active" : ""
           }`}
         >
           <FaHotel /> TRAVEL
-        </Link>
-        <Link
-          to="/retreats"
+        </a>
+        <a
+          href="/retreats"
           className={`wbn-navbar-btn${
             isActive("/retreats") ? " wbn-navbar-btn--active" : ""
           }`}
         >
           <FaSun /> RETREATS
-        </Link>
-        <Link
-          to="/practice"
+        </a>
+        <a
+          href="/practice"
           className={`wbn-navbar-btn${
             isActive("/practice") ? " wbn-navbar-btn--active" : ""
           }`}
         >
           <FaBolt /> PRACTICE
-        </Link>
-        <Link
-          to="/concierge"
+        </a>
+        <a
+          href="/concierge"
           className={`wbn-navbar-btn${
             isActive("/concierge") ? " wbn-navbar-btn--active" : ""
           }`}
         >
           <FaSpa /> CONCIERGE
-        </Link>
-        <Link
-          to="/profile"
+        </a>
+        <a
+          href="/profile"
           className={`wbn-navbar-btn${
             isActive("/profile") ? " wbn-navbar-btn--active" : ""
           }`}
         >
           <FaUser /> PROFILE
-        </Link>
+        </a>
         <button
           className="wbn-navbar-btn"
           ref={moreBtnRef}
@@ -116,27 +116,27 @@ export default function NavBar() {
       </div>
       {showTabBar && (
         <div className="wbn-tabbar-popup" ref={tabBarRef}>
-          <Link className="wbn-tabbar-link" to="/inbox" onClick={() => setShowTabBar(false)}>
+          <a className="wbn-tabbar-link" href="/inbox">
             <FaEnvelope /> INBOX
-          </Link>
-          <Link className="wbn-tabbar-link" to="/fitness" onClick={() => setShowTabBar(false)}>
+          </a>
+          <a className="wbn-tabbar-link" href="/fitness">
             <FaDumbbell /> FITNESS
-          </Link>
-          <Link className="wbn-tabbar-link" to="/yoga" onClick={() => setShowTabBar(false)}>
+          </a>
+          <a className="wbn-tabbar-link" href="/yoga">
             <GiMeditation /> YOGA
-          </Link>
-          <Link className="wbn-tabbar-link" to="/vibe" onClick={() => setShowTabBar(false)}>
+          </a>
+          <a className="wbn-tabbar-link" href="/vibe">
             <MdGraphicEq /> VIBE
-          </Link>
-          <Link className="wbn-tabbar-link" to="/well" onClick={() => setShowTabBar(false)}>
+          </a>
+          <a className="wbn-tabbar-link" href="/well">
             <GiFruitBowl /> WELL
-          </Link>
-          <Link className="wbn-tabbar-link" to="/playlists" onClick={() => setShowTabBar(false)}>
+          </a>
+          <a className="wbn-tabbar-link" href="/playlists">
             <FaHeadphones /> PLAYLISTS
-          </Link>
-          <Link className="wbn-tabbar-link" to="/support" onClick={() => setShowTabBar(false)}>
+          </a>
+          <a className="wbn-tabbar-link" href="/support">
             <FaHandsHelping /> SUPPORT
-          </Link>
+          </a>
         </div>
       )}
     </nav>

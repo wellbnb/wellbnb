@@ -31,10 +31,11 @@ A modern React and TypeScript starter template, ready for rapid development and 
 
 ## Deployment
 
-From this directory, run `npm install` and then `npm run deploy`. This builds the app and publishes it to the `gh-pages` branch. GitHub Pages must be configured to serve that branch from `/ (root)`.
+This project is pre-configured for GitHub Pages deployment.  
+Just run the `deploy` script from your IDE's npm scripts panel, or push to the appropriate branch if using GitHub Actions.
 
-The site is published at `https://www.mywellbnb.com/`. The `public/CNAME` file preserves the custom domain on deployment.
-Routes use URL fragments (for example, `/#/travel`) so they work on GitHub Pages.
+Your site will be published at:  
+`https://wellbnb.github.io/react-typescript`
 
 ## Project Structure
 
