@@ -16,6 +16,8 @@ export default function MembershipPage() {
   const [newPassword, setNewPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
+  const [membershipActive, setMembershipActive] = useState(false);
+  const [membershipLoading, setMembershipLoading] = useState(false);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,6 +48,33 @@ export default function MembershipPage() {
     });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!token) {
+      setMembershipActive(false);
+      setMembershipLoading(false);
+      return;
+    }
+
+    setMembershipActive(false);
+    setMembershipLoading(true);
+    membershipRequest(token, "status").then((result) => {
+      if (!cancelled) {
+        setMembershipActive(Boolean(result.active));
+        setStatus("");
+      }
+    }).catch((error) => {
+      console.error("Unable to check membership status", error);
+      if (!cancelled) setStatus("Unable to check your membership. Please try again.");
+    }).finally(() => {
+      if (!cancelled) setMembershipLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
 
   async function signIn(event: React.FormEvent) {
     event.preventDefault();
@@ -142,6 +171,20 @@ export default function MembershipPage() {
     }
   }
 
+  async function manageMembership() {
+    if (!token) return;
+    setBusy(true);
+    setStatus("");
+    try {
+      const result = await membershipRequest(token, "portal");
+      if (!result.url) throw new Error("Membership management could not be opened.");
+      window.location.assign(result.url);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Membership management could not be opened.");
+      setBusy(false);
+    }
+  }
+
   async function signOut() {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
@@ -156,6 +199,16 @@ export default function MembershipPage() {
           <h1>Your journey to feeling well starts here.</h1>
           <p>Join WellBnB for wellness experiences, wherever life takes you.</p>
         </header>
+        {params.get("checkout") === "success" && (
+          <p className="membership__status" role="status">
+            We’re confirming your payment and membership. Access will open once the payment is verified.
+          </p>
+        )}
+        {params.get("checkout") === "cancelled" && (
+          <p className="membership__status" role="status">
+            Checkout was cancelled. No membership change was made.
+          </p>
+        )}
 
         {sessionLoading ? (
           <p className="membership__loading" role="status">Loading your membership…</p>
@@ -180,13 +233,25 @@ export default function MembershipPage() {
             <section className="membership__welcome">
               <div>
                 <span className="membership__eyebrow">WELCOME IN</span>
-                <h2>Choose the plan that moves you.</h2>
+                <h2>{membershipActive ? "Your membership is active." : "Choose the plan that moves you."}</h2>
                 <p>Signed in{accountEmail ? ` as ${accountEmail}` : ""}.</p>
-                <p>Already subscribed? <Link to="/travel">Enter the site</Link>.</p>
+                {membershipActive && <p><Link to="/travel">Enter the site</Link>.</p>}
               </div>
               <button className="membership__text-button" type="button" disabled={busy} onClick={signOut}>Sign out</button>
             </section>
+            {membershipLoading ? (
+              <p className="membership__loading" role="status">Checking your membership…</p>
+            ) : membershipActive ? (
+              <section className="membership__card membership__password">
+                <h2>Manage your membership</h2>
+                <p>Update your payment details or cancel your subscription securely through Stripe.</p>
+                <button className="membership__button membership__button--primary" type="button" disabled={busy} onClick={manageMembership}>Manage membership</button>
+              </section>
+            ) : (
             <div className="membership__plans">
+              <p className="membership__billing-note">
+                Memberships renew monthly until cancelled. You can cancel any time from your membership account.
+              </p>
               {plans.map((plan) => (
                 <article className={`membership__card membership__plan${params.get("plan") === plan.id ? " membership__plan--selected" : ""}`} key={plan.id}>
                   {params.get("plan") === plan.id && <span className="membership__selected">YOUR SELECTION</span>}
@@ -203,6 +268,7 @@ export default function MembershipPage() {
                 </article>
               ))}
             </div>
+            )}
             <section className="membership__card membership__password">
               <h2>Set or change your password</h2>
               <p>Use a password for your next sign-in, or continue with email links.</p>

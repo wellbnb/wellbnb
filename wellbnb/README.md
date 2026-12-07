@@ -51,6 +51,7 @@ Codespace, allow both paths on the forwarded HTTPS address instead.
 
 ```
 REACT_APP_PAYWALL_MODE=test
+PAYWALL_MODE=test
 REACT_APP_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 REACT_APP_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 SUPABASE_URL=https://YOUR_PROJECT.supabase.co
@@ -63,14 +64,45 @@ PAYWALL_TEST_SITE_URL=http://localhost:8889
 ```
 
 Never commit `.env` or put a Stripe secret in a `REACT_APP_` variable. The
-backend accepts only Stripe test-mode secret or restricted keys; it cannot check live
-subscriptions or charge live customers. Test-mode subscriptions are separate
-from live subscriptions. Each member must sign in with a verified email that
+test environment uses separate Stripe subscriptions from live. Each member
+must sign in with a verified email that
 matches their Stripe customer email. Only active subscriptions containing a
 configured plan's price ID grant access. Run `node --test wellbnb/tests/membership.test.js`
 from the repository root for the membership checks.
 Members can sign in with an email link or an existing password and can set or
 reset their password. Email delivery requires a configured Supabase email provider.
+
+The private content table can be created with the SQL in
+`supabase/migrations/20261207170000_create_member_content.sql`. Creating the
+empty table does not move content or secure the public application.
+
+Before any live launch, `node scripts/check-live-prices.js` (from this directory)
+can verify the three live USD monthly prices without creating payments. It
+requires server-side `STRIPE_LIVE_SECRET_KEY` and
+`STRIPE_LIVE_PRICE_MINDFUL`, `STRIPE_LIVE_PRICE_HOLISTIC`, and
+`STRIPE_LIVE_PRICE_LONGEVITY`. Never commit or share the secret key. Passing
+this check does not enable the paywall or make the application production-ready.
+
+The production Netlify site must be connected to this repository and use the
+included `netlify.toml` build settings. To enable the production gate, configure
+these Netlify environment variables only after validating checkout and account
+management in Stripe test mode:
+
+- Build variables: `REACT_APP_PAYWALL_MODE=live`,
+  `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_PUBLISHABLE_KEY`.
+- Function variables: `PAYWALL_MODE=live`, `PAYWALL_LIVE_SITE_URL`,
+  `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `STRIPE_LIVE_SECRET_KEY`, and
+  `STRIPE_LIVE_PRICE_MINDFUL`, `STRIPE_LIVE_PRICE_HOLISTIC`,
+  `STRIPE_LIVE_PRICE_LONGEVITY`.
+
+Keep all Stripe keys server-side; never use a `REACT_APP_` prefix for secrets.
+Prefer a restricted live key with read access to customers, subscriptions, and
+prices, plus write access to Checkout Sessions and Billing Portal sessions.
+Enable Stripe's customer portal so members can manage and cancel subscriptions.
+Switching `mywellbnb.com` from GitHub Pages to Netlify requires a separate DNS
+change; preserve the Resend email DNS records when changing website records.
+The YouTube videos remain public and can be watched outside the membership
+pages; the membership gate cannot make public YouTube content private.
 
 ## Project Structure
 

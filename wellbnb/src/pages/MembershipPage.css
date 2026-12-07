@@ -194,6 +194,14 @@
   gap: 16px;
 }
 
+.membership__billing-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #e3d2e0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .membership__plan {
   display: flex;
   flex-direction: column;

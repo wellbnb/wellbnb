@@ -1,35 +1,36 @@
 const Stripe = require("stripe");
 
 const plans = [
-  { name: "Mindful", key: "STRIPE_TEST_PRICE_MINDFUL", amount: 900 },
-  { name: "Holistic", key: "STRIPE_TEST_PRICE_HOLISTIC", amount: 1900 },
-  { name: "Longevity", key: "STRIPE_TEST_PRICE_LONGEVITY", amount: 2900 },
+  { name: "Mindful", key: "MINDFUL", amount: 900 },
+  { name: "Holistic", key: "HOLISTIC", amount: 1900 },
+  { name: "Longevity", key: "LONGEVITY", amount: 2900 },
 ];
 
-async function checkPrices(stripe, env) {
+async function checkPrices(stripe, env, mode = "test") {
+  if (!["test", "live"].includes(mode)) throw new Error("Invalid Stripe mode.");
   const results = [];
   for (const plan of plans) {
-    const id = env[plan.key];
+    const id = env[`STRIPE_${mode.toUpperCase()}_PRICE_${plan.key}`];
     if (!id) {
       results.push({ name: plan.name, error: "Price ID is missing." });
       continue;
     }
     try {
       const price = await stripe.prices.retrieve(id);
-      if (!price.active || price.livemode || price.currency !== "usd" ||
+      if (!price.active || price.livemode !== (mode === "live") || price.currency !== "usd" ||
           price.unit_amount !== plan.amount || price.recurring?.interval !== "month" ||
           price.recurring.interval_count !== 1) {
-        results.push({ name: plan.name, error: "Price is not an active test price for the expected monthly USD amount." });
+        results.push({ name: plan.name, error: `Price is not an active ${mode} price for the expected monthly USD amount.` });
       } else {
         results.push({ name: plan.name, error: null });
       }
     } catch (error) {
       if (error.type === "StripeInvalidRequestError" && error.code === "resource_missing") {
-        results.push({ name: plan.name, error: "Price not found in this sandbox." });
+        results.push({ name: plan.name, error: mode === "test" ? "Price not found in this sandbox." : "Price not found in this live account." });
       } else if (error.type === "StripePermissionError") {
-        results.push({ name: plan.name, error: "The test key cannot read prices." });
+        results.push({ name: plan.name, error: `The ${mode} key cannot read prices.` });
       } else if (error.type === "StripeAuthenticationError") {
-        results.push({ name: plan.name, error: "Stripe rejected the sandbox key." });
+        results.push({ name: plan.name, error: mode === "test" ? "Stripe rejected the sandbox key." : "Stripe rejected the live key." });
       } else if (error.type === "StripeConnectionError") {
         results.push({ name: plan.name, error: "Could not connect to Stripe." });
       } else if (error.type === "StripeInvalidRequestError") {
