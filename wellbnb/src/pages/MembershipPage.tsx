@@ -18,6 +18,8 @@ export default function MembershipPage() {
   const [sessionLoading, setSessionLoading] = useState(true);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [checkoutPlan, setCheckoutPlan] = useState<string | null>(null);
+  const [checkoutError, setCheckoutError] = useState("");
 
   useEffect(() => {
     if (!supabase) {
@@ -122,13 +124,15 @@ export default function MembershipPage() {
   async function checkout(plan: string) {
     if (!token) return;
     setBusy(true);
+    setCheckoutPlan(plan);
+    setCheckoutError("");
     setStatus("");
     try {
       const result = await membershipRequest(token, "checkout", plan);
       if (!result.url) throw new Error("Checkout could not be started.");
       window.location.assign(result.url);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Checkout could not be started.");
+      setCheckoutError(error instanceof Error ? error.message : "Checkout could not be started.");
       setBusy(false);
     }
   }
@@ -185,8 +189,11 @@ export default function MembershipPage() {
                   <p>{plan.discount}</p>
                   <p>Access to WellBnB yoga, fitness, and wellness videos.</p>
                   <button className="membership__button membership__button--primary" type="button" disabled={busy} onClick={() => checkout(plan.id)}>
-                    Choose {plan.name}
+                    {busy && checkoutPlan === plan.id ? "Opening checkout…" : `Choose ${plan.name}`}
                   </button>
+                  {checkoutPlan === plan.id && checkoutError && (
+                    <p className="membership__checkout-error" role="alert">{checkoutError}</p>
+                  )}
                 </article>
               ))}
             </div>
