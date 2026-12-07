@@ -6,3 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[dev]
+  command = "npm start --prefix wellbnb"
+  targetPort = 3000
+  port = 8888
