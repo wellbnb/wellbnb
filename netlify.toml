@@ -8,6 +8,6 @@
   NODE_VERSION = "22"
 
 [dev]
-  command = "npm start --prefix wellbnb"
-  targetPort = 3000
+  command = "PORT=3001 npm start --prefix wellbnb"
+  targetPort = 3001
   port = 8889
