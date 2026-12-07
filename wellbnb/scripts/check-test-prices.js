@@ -28,8 +28,17 @@ async function checkPrices(stripe, env) {
         results.push({ name: plan.name, error: "Price not found in this sandbox." });
       } else if (error.type === "StripePermissionError") {
         results.push({ name: plan.name, error: "The test key cannot read prices." });
+      } else if (error.type === "StripeAuthenticationError") {
+        results.push({ name: plan.name, error: "Stripe rejected the sandbox key." });
+      } else if (error.type === "StripeConnectionError") {
+        results.push({ name: plan.name, error: "Could not connect to Stripe." });
+      } else if (error.type === "StripeInvalidRequestError") {
+        results.push({ name: plan.name, error: "Stripe rejected the price request. Check the price ID." });
+      } else if (error.type === "StripeRateLimitError") {
+        results.push({ name: plan.name, error: "Stripe is rate-limiting requests. Try again later." });
       } else {
-        results.push({ name: plan.name, error: "Could not check the price. Check the sandbox key and connection." });
+        const status = Number.isInteger(error.statusCode) ? ` (HTTP ${error.statusCode})` : "";
+        results.push({ name: plan.name, error: `Could not check the price${status}.` });
       }
     }
   }
