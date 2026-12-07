@@ -34,7 +34,7 @@ exports.handler = async (event) => {
     holistic: process.env.STRIPE_TEST_PRICE_HOLISTIC,
     longevity: process.env.STRIPE_TEST_PRICE_LONGEVITY,
   };
-  if (!STRIPE_TEST_SECRET_KEY?.startsWith("sk_test_") || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !PAYWALL_TEST_SITE_URL || Object.values(prices).some((price) => !price)) {
+  if (!/^(sk|rk)_test_/.test(STRIPE_TEST_SECRET_KEY || "") || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !PAYWALL_TEST_SITE_URL || Object.values(prices).some((price) => !price)) {
     return reply(503, { error: "Test membership is not configured." });
   }
 

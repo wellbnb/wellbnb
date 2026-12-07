@@ -61,7 +61,7 @@ PAYWALL_TEST_SITE_URL=http://localhost:8888
 ```
 
 Never commit `.env` or put a Stripe secret in a `REACT_APP_` variable. The
-backend accepts only Stripe test-mode secret keys; it cannot check live
+backend accepts only Stripe test-mode secret or restricted keys; it cannot check live
 subscriptions or charge live customers. Test-mode subscriptions are separate
 from live subscriptions. Each member must sign in with a verified email that
 matches their Stripe customer email. Only active subscriptions containing a
