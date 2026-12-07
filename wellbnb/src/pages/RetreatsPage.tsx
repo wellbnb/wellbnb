@@ -60,7 +60,7 @@ export const retreatCategories = [
         dates: "Jan 25–29, 2027",
         location: "Nagano, Japan",
         cover:
-          "https://images.pexels.com/photos/9866763/pexels-photo-9866763.jpeg?auto=compress&cs=tinysrgb&w=1000",
+          "https://images.pexels.com/photos/35205669/pexels-photo-35205669.jpeg?auto=compress&cs=tinysrgb&w=1000",
         highlight: "Zen, Silence, Nature",
         price: "$2,100",
       },
@@ -96,7 +96,7 @@ export const retreatCategories = [
         dates: "Jun 3–10, 2026",
         location: "Santorini, Greece",
         cover:
-          "https://images.pexels.com/photos/13849284/pexels-photo-13849284.jpeg?auto=compress&cs=tinysrgb&w=1000",
+          "https://images.pexels.com/photos/1010656/pexels-photo-1010656.jpeg?auto=compress&cs=tinysrgb&w=1000",
         highlight: "Luxury, Sea, Yoga",
         price: "$6,500",
       },
@@ -168,7 +168,7 @@ export const retreatCategories = [
         dates: "Apr 15–22, 2027",
         location: "Ubud, Bali",
         cover:
-          "https://images.pexels.com/photos/3658399/pexels-photo-3658399.jpeg?auto=compress&cs=tinysrgb&w=1000",
+          "https://images.pexels.com/photos/31196616/pexels-photo-31196616.jpeg?auto=compress&cs=tinysrgb&w=1000",
         highlight: "Yoga, Sisterhood, Nature",
         price: "$2,700",
       },
@@ -240,7 +240,7 @@ export const retreatCategories = [
         dates: "Jun 10–15, 2027",
         location: "Sedona, AZ",
         cover:
-          "https://images.pexels.com/photos/2647471/pexels-photo-2647471.jpeg?auto=compress&cs=tinysrgb&w=1000",
+          "https://images.pexels.com/photos/14667209/pexels-photo-14667209.jpeg?auto=compress&cs=tinysrgb&w=1000",
         highlight: "Astrology, Meditation, Healing",
         price: "$2,400",
       },
