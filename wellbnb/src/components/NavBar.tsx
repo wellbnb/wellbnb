@@ -15,6 +15,7 @@ import { MdGraphicEq } from "react-icons/md";
 import { GiMeditation, GiFruitBowl } from "react-icons/gi";
 import { useLocation } from "react-router-dom";
 import wellLogo from "../assets/well_icon.png";
+import { paywallEnabled } from "../membership";
 import "./NavBar.css";
 
 export default function NavBar() {
@@ -104,6 +105,11 @@ export default function NavBar() {
         >
           <FaUser /> PROFILE
         </a>
+        {paywallEnabled && (
+          <a href="/membership" className="wbn-navbar-btn">
+            SIGN IN
+          </a>
+        )}
         <button
           className="wbn-navbar-btn"
           ref={moreBtnRef}
@@ -134,7 +140,7 @@ export default function NavBar() {
           <a className="wbn-tabbar-link" href="/playlists">
             <FaHeadphones /> PLAYLISTS
           </a>
-          <a className="wbn-tabbar-link" href="/support">
+          <a className="wbn-tabbar-link" href={paywallEnabled ? "/help" : "/support"}>
             <FaHandsHelping /> SUPPORT
           </a>
         </div>

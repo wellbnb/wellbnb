@@ -46,7 +46,8 @@ To test locally with the Netlify CLI, configure the following in
 `wellbnb/.env`, then run `netlify dev` from the repository root.
 The development command starts the nested app on port 3001. Add
 `http://localhost:8889/membership` to the Supabase authentication redirect
-allowlist. Use the actual local URL printed by Netlify if its port differs.
+allowlist, along with `/membership?recovery=1` for password resets. In a
+Codespace, allow both paths on the forwarded HTTPS address instead.
 
 ```
 REACT_APP_PAYWALL_MODE=test
@@ -58,7 +59,7 @@ STRIPE_TEST_SECRET_KEY=YOUR_STRIPE_TEST_SECRET_KEY
 STRIPE_TEST_PRICE_MINDFUL=YOUR_MINDFUL_TEST_PRICE_ID
 STRIPE_TEST_PRICE_HOLISTIC=YOUR_HOLISTIC_TEST_PRICE_ID
 STRIPE_TEST_PRICE_LONGEVITY=YOUR_LONGEVITY_TEST_PRICE_ID
-PAYWALL_TEST_SITE_URL=http://localhost:8888
+PAYWALL_TEST_SITE_URL=http://localhost:8889
 ```
 
 Never commit `.env` or put a Stripe secret in a `REACT_APP_` variable. The
@@ -68,6 +69,8 @@ from live subscriptions. Each member must sign in with a verified email that
 matches their Stripe customer email. Only active subscriptions containing a
 configured plan's price ID grant access. Run `node --test wellbnb/tests/membership.test.js`
 from the repository root for the membership checks.
+Members can sign in with an email link or an existing password and can set or
+reset their password. Email delivery requires a configured Supabase email provider.
 
 ## Project Structure
 

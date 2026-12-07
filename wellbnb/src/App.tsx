@@ -27,6 +27,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         {paywallEnabled && <Route path="/membership" element={<MembershipPage />} />}
+        <Route path="/help" element={<HelpPage />} />
         <Route element={<MembershipGate><Outlet /></MembershipGate>}>
         <Route path="/travel" element={<TravelPage />} />
         <Route path="/retreats" element={<RetreatsPage />} />
@@ -41,7 +42,6 @@ export default function App() {
         <Route path="/inbox" element={<InboxPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/help" element={<HelpPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

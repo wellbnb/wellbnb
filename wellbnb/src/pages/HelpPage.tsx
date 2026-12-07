@@ -1,5 +1,4 @@
 import React from "react";
-import NavBar from "../components/NavBar";
 
 export default function HelpPage() {
   return (
@@ -11,7 +10,6 @@ export default function HelpPage() {
         fontFamily: "Inter, sans-serif",
       }}
     >
-      <NavBar />
       <div style={{ padding: 32, maxWidth: 900, margin: "0 auto" }}>
         <h1>Help</h1>
         <p>
