@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import Layout from "./components/Layout";
 import HomePage from "./pages/HomePage";
 import TravelPage from "./pages/TravelPage";
@@ -17,12 +17,17 @@ import FitnessPage from "./pages/FitnessPage";
 import YogaPage from "./pages/YogaPage";
 import VibePage from "./pages/VibePage";
 import PlaylistsPage from "./pages/PlaylistsPage";
+import MembershipGate from "./components/MembershipGate";
+import MembershipPage from "./pages/MembershipPage";
+import { paywallEnabled } from "./membership";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        {paywallEnabled && <Route path="/membership" element={<MembershipPage />} />}
+        <Route element={<MembershipGate><Outlet /></MembershipGate>}>
         <Route path="/travel" element={<TravelPage />} />
         <Route path="/retreats" element={<RetreatsPage />} />
         <Route path="/retreats/category/:categoryId" element={<RetreatCategoryPage />} />
@@ -37,6 +42,7 @@ export default function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/help" element={<HelpPage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -8,6 +8,7 @@ import bowlsImg from "../assets/bowls.jpg";
 import yoga1Img from "../assets/yoga1.jpg";
 import thaiImg from "../assets/thai.jpg";
 import tumiImg from "../assets/tumi.jpg";
+import { paywallEnabled } from "../membership";
 
 const plans = [
   {
@@ -123,7 +124,7 @@ export default function HomePage() {
             justifyContent: "center",
           }}
         >
-          {plans.map((plan) => (
+          {plans.filter((plan) => !paywallEnabled || plan.name !== "Wanderlust").map((plan) => (
             <div
               key={plan.name}
               style={{
@@ -154,7 +155,14 @@ export default function HomePage() {
               >
                 {plan.desc}
               </div>
-              {plan.name === "Wanderlust" ? (
+              {paywallEnabled ? (
+                <button
+                  onClick={() => navigate(`/membership?plan=${plan.name.toLowerCase()}`)}
+                  style={planButtonStyle}
+                >
+                  {plan.cta}
+                </button>
+              ) : plan.name === "Wanderlust" ? (
                 <button
                   onClick={() => navigate("/travel")}
                   style={{ ...planButtonStyle, margin: "14px auto 0 auto" }}

@@ -36,6 +36,38 @@ Connect the repository to Netlify and deploy the `main` branch. The
 `public/_redirects` file lets React Router serve routes such as `/travel`.
 Configure the custom domain and HTTPS in Netlify's domain settings.
 
+### Membership test (not enabled on the live site)
+
+The optional paywall is a navigation gate, not secure content protection:
+the source repository and browser assets are public. Do not rely on it to
+protect confidential or paid content.
+
+To test locally with the Netlify CLI, configure the following in a local
+`.env` file, then run `netlify dev` from the repository root. Add
+`http://localhost:8888/membership` to the Supabase authentication redirect
+allowlist. Use the actual local URL printed by Netlify if its port differs.
+
+```
+REACT_APP_PAYWALL_MODE=test
+REACT_APP_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+REACT_APP_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+STRIPE_TEST_SECRET_KEY=YOUR_STRIPE_TEST_SECRET_KEY
+STRIPE_TEST_PRICE_MINDFUL=YOUR_MINDFUL_TEST_PRICE_ID
+STRIPE_TEST_PRICE_HOLISTIC=YOUR_HOLISTIC_TEST_PRICE_ID
+STRIPE_TEST_PRICE_LONGEVITY=YOUR_LONGEVITY_TEST_PRICE_ID
+PAYWALL_TEST_SITE_URL=http://localhost:8888
+```
+
+Never commit `.env` or put a Stripe secret in a `REACT_APP_` variable. The
+backend accepts only Stripe test-mode secret keys; it cannot check live
+subscriptions or charge live customers. Test-mode subscriptions are separate
+from live subscriptions. Each member must sign in with a verified email that
+matches their Stripe customer email. Only active subscriptions containing a
+configured plan's price ID grant access. Run `node --test wellbnb/tests/membership.test.js`
+from the repository root for the membership checks.
+
 ## Project Structure
 
 ```
