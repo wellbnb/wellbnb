@@ -15,14 +15,31 @@ import { MdGraphicEq } from "react-icons/md";
 import { GiMeditation, GiFruitBowl } from "react-icons/gi";
 import { useLocation } from "react-router-dom";
 import wellLogo from "../assets/well_icon.png";
-import { paywallEnabled } from "../membership";
+import { paywallEnabled, supabase } from "../membership";
 import "./NavBar.css";
 
 export default function NavBar() {
   const location = useLocation();
   const [showTabBar, setShowTabBar] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const moreBtnRef = useRef<HTMLButtonElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) console.error("Unable to load account session", error);
+      if (active && !error) setSignedIn(Boolean(data.session));
+    }).catch((error) => console.error("Unable to load account session", error));
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSignedIn(Boolean(session));
+    });
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
 
   // Hide tab bar if click outside
   useEffect(() => {
@@ -107,7 +124,7 @@ export default function NavBar() {
         </a>
         {paywallEnabled && (
           <a href="/membership" className="wbn-navbar-btn">
-            SIGN IN
+            {signedIn ? "MY ACCOUNT" : "SIGN IN"}
           </a>
         )}
         <button

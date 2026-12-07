@@ -15,6 +15,7 @@ export default function MembershipPage() {
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
+  const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,7 +30,10 @@ export default function MembershipPage() {
     }
     supabase.auth.getSession().then(({ data, error }) => {
       if (error) setStatus("Unable to load your session. Please try again.");
-      else setToken(data.session?.access_token ?? null);
+      else {
+        setToken(data.session?.access_token ?? null);
+        setAccountEmail(data.session?.user.email ?? null);
+      }
       setSessionLoading(false);
     }).catch((error) => {
       console.error("Unable to load membership session", error);
@@ -38,6 +42,7 @@ export default function MembershipPage() {
     });
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setToken(session?.access_token ?? null);
+      setAccountEmail(session?.user.email ?? null);
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -176,6 +181,7 @@ export default function MembershipPage() {
               <div>
                 <span className="membership__eyebrow">WELCOME IN</span>
                 <h2>Choose the plan that moves you.</h2>
+                <p>Signed in{accountEmail ? ` as ${accountEmail}` : ""}.</p>
                 <p>Already subscribed? <Link to="/travel">Enter the site</Link>.</p>
               </div>
               <button className="membership__text-button" type="button" disabled={busy} onClick={signOut}>Sign out</button>
