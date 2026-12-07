@@ -46,7 +46,6 @@ export default function RetreatDetailPage() {
             <p>{retreat.dates}</p>
             <p>{retreat.highlight}</p>
             <strong>{retreat.price}</strong>
-            <p>Online booking is currently unavailable.</p>
           </div>
         </article>
       </div>
