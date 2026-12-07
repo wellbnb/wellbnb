@@ -11,6 +11,7 @@ const plans = [
 export default function MembershipPage() {
   const [params] = useSearchParams();
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -42,6 +43,26 @@ export default function MembershipPage() {
     setBusy(false);
   }
 
+  async function signInWithPassword() {
+    if (!supabase) return;
+    if (!email || !password) {
+      setStatus("Enter your test account email and password.");
+      return;
+    }
+    setBusy(true);
+    setStatus("");
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) setStatus(error.message);
+      else setPassword("");
+    } catch (error) {
+      console.error("Password sign-in failed", error);
+      setStatus("Unable to sign in. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function checkout(plan: string) {
     if (!token) return;
     setBusy(true);
@@ -71,6 +92,9 @@ export default function MembershipPage() {
           <form onSubmit={signIn}>
             <label htmlFor="membership-email">Email address</label>
             <input id="membership-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <label htmlFor="membership-password">Test account password</label>
+            <input id="membership-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" disabled={busy || !supabase} onClick={signInWithPassword}>Sign in with password</button>
             <button type="submit" disabled={busy || !supabase}>Email me a sign-in link</button>
           </form>
         ) : (
