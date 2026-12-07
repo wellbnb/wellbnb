@@ -37,10 +37,11 @@ export default function RetreatDetailPage() {
         >
           <img
             src={retreat.cover}
-            alt={retreat.title}
+            alt=""
             style={{ display: "block", width: "100%", height: 280, objectFit: "cover" }}
           />
           <div style={{ padding: 24 }}>
+            <p style={{ fontSize: 13 }}>Image is for inspiration and does not depict the retreat venue.</p>
             <h1>{retreat.title}</h1>
             <p>{retreat.location}</p>
             <p>{retreat.dates}</p>

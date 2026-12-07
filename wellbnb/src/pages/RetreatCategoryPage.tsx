@@ -28,6 +28,9 @@ export default function RetreatCategoryPage() {
         <h1 style={{ textAlign: "center", margin: "24px 0 32px" }}>
           {category.name}
         </h1>
+        <p style={{ textAlign: "center", fontSize: 13, marginBottom: 24 }}>
+          Images are for inspiration and do not depict the retreat venues.
+        </p>
         <div
           style={{
             display: "grid",
@@ -50,7 +53,7 @@ export default function RetreatCategoryPage() {
             >
               <img
                 src={retreat.cover}
-                alt={retreat.title}
+                alt=""
                 style={{ display: "block", width: "100%", height: 180, objectFit: "cover" }}
               />
               <div style={{ padding: 16 }}>

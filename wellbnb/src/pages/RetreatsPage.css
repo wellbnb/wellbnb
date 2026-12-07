@@ -1,0 +1,202 @@
+.retreats-page {
+  min-height: 100vh;
+  padding: 64px 24px 80px;
+  background: #f7f5f0;
+  color: #233d35;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+}
+
+.retreats-container {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.retreats-intro {
+  max-width: 690px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.retreats-eyebrow {
+  color: #6a7962;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.retreats-intro h1 {
+  margin: 12px 0 18px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.retreats-intro > p:last-child {
+  color: #53665e;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.retreats-image-note {
+  margin: 0 0 28px;
+  color: #68796e;
+  font-size: .8rem;
+  text-align: center;
+}
+
+.retreats-section {
+  margin: 0 0 56px;
+}
+
+.retreats-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.retreats-section-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.retreats-section-heading a {
+  color: #405d4d;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.retreats-section-heading a:hover {
+  text-decoration: underline;
+}
+
+.retreats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 22px;
+}
+
+.retreat-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e6e9df;
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 8px 26px rgba(40, 58, 45, .07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.retreat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(40, 58, 45, .14);
+}
+
+.retreat-card:focus-visible,
+.retreats-section-heading a:focus-visible {
+  outline: 3px solid #8a6743;
+  outline-offset: 3px;
+}
+
+.retreat-card-image {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #d7e1d3;
+  overflow: hidden;
+}
+
+.retreat-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.retreat-card-image > span {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(25, 45, 37, .88);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.retreat-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.retreat-card-date {
+  margin: 0 0 10px;
+  color: #66745f;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.retreat-card h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.retreat-card-highlight {
+  margin: 12px 0 24px;
+  color: #596b61;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.retreat-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e8ece6;
+}
+
+.retreat-card-footer > span {
+  color: #405d4d;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .retreats-page {
+    padding: 44px 18px 48px;
+  }
+
+  .retreats-section {
+    margin-bottom: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retreat-card {
+    transition: none;
+  }
+
+  .retreat-card:hover {
+    transform: none;
+  }
+}
