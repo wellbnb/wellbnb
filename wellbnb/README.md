@@ -43,9 +43,9 @@ the source repository and browser assets are public. Do not rely on it to
 protect confidential or paid content.
 
 To test locally with the Netlify CLI, configure the following in
-`wellbnb/.env`, then run `netlify dev --offline` from the repository root.
+`wellbnb/.env`, then run `netlify dev` from the repository root.
 The development command starts the nested app on port 3000. Add
-`http://localhost:8888/membership` to the Supabase authentication redirect
+`http://localhost:8889/membership` to the Supabase authentication redirect
 allowlist. Use the actual local URL printed by Netlify if its port differs.
 
 ```
